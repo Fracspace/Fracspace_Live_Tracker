@@ -5,8 +5,10 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "dev:emulator": "vite --mode emulator",
     "build": "vite build",
     "preview": "vite preview",
+    "emulator": "firebase emulators:exec --only auth,database --project demo-fraczip \"node scripts/emulator-seed.mjs --live\"",
     "test:rules": "firebase emulators:exec --only database --project demo-fraczip \"node --test tests/\"",
     "deploy:rules": "firebase deploy --only database --project fracspace-a1097"
   },

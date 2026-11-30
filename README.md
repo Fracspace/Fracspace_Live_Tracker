@@ -13,6 +13,24 @@ npm run dev        # http://localhost:5174
 
 In fake-data mode, any email works. Password `admin` signs in as an admin. Any other password shows the access-denied screen.
 
+## Run against the emulators
+
+This is closer to production: the dashboard uses the real Firebase SDK, real staff login and the real security rules, all running locally with the Firebase emulators. You need two terminals.
+
+```bash
+npm run emulator       # Auth + Database emulators, seeded with 60 users that keep changing
+```
+
+```bash
+npm run dev:emulator   # http://localhost:5174
+```
+
+- `admin@fraczip.test` has the admin flag and sees the dashboard. `staff@fraczip.test` doesn't and sees "Access denied". The test password is in `scripts/emulator-seed.mjs`.
+- The seed script writes each user's status **as that user**, through `database.rules.json`, the same way the app will. Any write the rules reject is printed.
+- Profiles (names, emails, phones) come from `src/data/fakeUsers.js`, because the real backend doesn't know the fake users.
+- The app team can point a debug build at the same emulator (see the data shape doc) and watch their records appear here.
+- Stop with Ctrl+C; the emulators keep no data between runs.
+
 ## Switch to real data
 
 1. Copy `.env.example` to `.env.local`.
@@ -49,7 +67,10 @@ npm run deploy:rules
 | File | What |
 | --- | --- |
 | `src/data/schema.js` | The `/status/{userId}` record format. The app must write exactly this. |
-| `src/data/mock.js` | 60 fake users whose status changes every 1.5 s |
+| `src/data/fakeUsers.js` | The 60 fake users, shared by the mock source and the emulator seed |
+| `src/data/mock.js` | In-browser fake source: the fake users, changing every 1.5 s |
+| `scripts/emulator-seed.mjs` | Seeds the emulators and keeps the fake users moving |
+| `.env.emulator` | Settings for `npm run dev:emulator` (no secrets) |
 | `src/data/firebase.js` | Real source: Firebase Auth, Realtime Database and the backend lookup API |
 | `src/data/index.js` | Chooses the source from `VITE_DATA_SOURCE` |
 | `src/hooks/live.js` | Live status subscription; batched, cached user-details lookup |

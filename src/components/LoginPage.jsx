@@ -40,6 +40,12 @@ export default function LoginPage({ source }) {
             access-denied screen.
           </p>
         )}
+        {source.name === 'emulator' && (
+          <p className="hint">
+            Emulator mode: sign in with <code>admin@fraczip.test</code> (admin) or <code>staff@fraczip.test</code> (no
+            admin flag). The test password is in <code>scripts/emulator-seed.mjs</code>.
+          </p>
+        )}
       </form>
     </div>
   );

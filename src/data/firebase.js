@@ -8,14 +8,18 @@
  */
 import { initializeApp } from 'firebase/app';
 import {
+  connectAuthEmulator,
   getAuth,
   onAuthStateChanged,
   signInWithEmailAndPassword,
   signOut as fbSignOut,
 } from 'firebase/auth';
-import { getDatabase, ref, onValue } from 'firebase/database';
+import { connectDatabaseEmulator, getDatabase, ref, onValue } from 'firebase/database';
 
 const env = import.meta.env;
+// `npm run dev:emulator` sets this (see .env.emulator): talk to the local
+// Auth + Database emulators instead of the real project.
+const useEmulator = env.VITE_USE_EMULATOR === 'true';
 
 const app = initializeApp({
   apiKey: env.VITE_FIREBASE_API_KEY,
@@ -27,7 +31,13 @@ const app = initializeApp({
 const auth = getAuth(app);
 const db = getDatabase(app);
 
-export const name = 'firebase';
+if (useEmulator) {
+  const host = env.VITE_EMULATOR_HOST || '127.0.0.1';
+  connectAuthEmulator(auth, `http://${host}:9099`, { disableWarnings: true });
+  connectDatabaseEmulator(db, host, 9000);
+}
+
+export const name = useEmulator ? 'emulator' : 'firebase';
 
 export function onAuthChange(cb) {
   return onAuthStateChanged(auth, async user => {
@@ -58,6 +68,13 @@ export function subscribeStatus(onData, onError) {
 }
 
 export async function lookupUsers(ids) {
+  if (useEmulator) {
+    // The backend can't know the emulator's fake users, so their profiles
+    // come from the same fake list the seed script used.
+    const { fakeProfiles } = await import('./fakeUsers.js');
+    const profiles = fakeProfiles();
+    return ids.map(id => profiles[id]).filter(Boolean);
+  }
   const token = await auth.currentUser?.getIdToken();
   if (!token) throw new Error('Not signed in');
   const res = await fetch(`${env.VITE_API_BASE}/api/admin/users/lookup`, {

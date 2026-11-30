@@ -41,6 +41,7 @@ export default function Dashboard({ source, session }) {
           <span className="live-dot" aria-hidden="true" />
           Fracspace Live Users
           {source.name === 'mock' && <span className="badge warn">Fake data</span>}
+          {source.name === 'emulator' && <span className="badge warn">Emulator</span>}
         </div>
         <div className="who">
           <span className="muted">{session.email}</span>
