@@ -1,0 +1,41 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+
+    "status": {
+      ".read": "auth != null && auth.token.admin === true",
+
+      "$uid": {
+        ".write": "auth != null && auth.uid === $uid",
+        ".validate": "newData.hasChildren(['online', 'state', 'lastSeen'])",
+
+        "online": { ".validate": "newData.isBoolean()" },
+        "state": {
+          ".validate": "newData.isString() && (newData.val() === 'active' || newData.val() === 'away' || newData.val() === 'offline') && (newData.val() === 'offline' || newData.parent().child('online').val() === true)"
+        },
+        "currentScreen": { ".validate": "newData.isString() && newData.val().length <= 80" },
+        "currentAction": { ".validate": "newData.isString() && newData.val().length <= 40" },
+        "lastSeen": { ".validate": "newData.isNumber() && newData.val() <= now + 60000" },
+
+        "device": {
+          "platform": { ".validate": "newData.isString() && (newData.val() === 'ios' || newData.val() === 'android')" },
+          "model": { ".validate": "newData.isString() && newData.val().length <= 40" },
+          "appVersion": { ".validate": "newData.isString() && newData.val().length <= 20" },
+          "$other": { ".validate": false }
+        },
+
+        "location": {
+          ".validate": "newData.hasChildren(['lat', 'lng', 'updatedAt'])",
+          "lat": { ".validate": "newData.isNumber() && newData.val() >= -90 && newData.val() <= 90" },
+          "lng": { ".validate": "newData.isNumber() && newData.val() >= -180 && newData.val() <= 180" },
+          "city": { ".validate": "newData.isString() && newData.val().length <= 40" },
+          "updatedAt": { ".validate": "newData.isNumber() && newData.val() <= now + 60000" },
+          "$other": { ".validate": false }
+        },
+
+        "$other": { ".validate": false }
+      }
+    }
+  }
+}

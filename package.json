@@ -1,0 +1,26 @@
+{
+  "name": "fraczip-admin",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test:rules": "firebase emulators:exec --only database --project demo-fraczip \"node --test tests/\"",
+    "deploy:rules": "firebase deploy --only database --project fracspace-a1097"
+  },
+  "dependencies": {
+    "firebase": "10.14.1",
+    "leaflet": "1.9.4",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "react-leaflet": "4.2.1"
+  },
+  "devDependencies": {
+    "@firebase/rules-unit-testing": "3.0.4",
+    "@vitejs/plugin-react": "4.3.3",
+    "firebase-tools": "13.35.1",
+    "vite": "5.4.10"
+  }
+}
