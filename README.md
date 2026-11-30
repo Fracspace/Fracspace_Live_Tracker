@@ -8,8 +8,10 @@ It runs on **fake data** until the app and backend pieces are ready. Switching t
 
 ```bash
 npm install
-npm run dev        # http://localhost:5174
+npm run dev:mock   # fake data, http://localhost:5174
 ```
+
+`npm run dev` uses `.env.local`. Once that file has the real Firebase config, it connects to the real project; without the file, it uses fake data.
 
 In fake-data mode, any email works. Password `admin` signs in as an admin. Any other password shows the access-denied screen.
 
@@ -25,7 +27,7 @@ npm run emulator       # Auth + Database emulators, seeded with 60 users that ke
 npm run dev:emulator   # http://localhost:5174
 ```
 
-- `admin@fraczip.test` has the admin flag and sees the dashboard. `staff@fraczip.test` doesn't and sees "Access denied". The test password is in `scripts/emulator-seed.mjs`.
+- `admin@fracspace.test` has the admin flag and sees the dashboard. `staff@fracspace.test` doesn't and sees "Access denied". The test password is in `scripts/emulator-seed.mjs`.
 - The seed script writes each user's status **as that user**, through `database.rules.json`, the same way the app will. Any write the rules reject is printed.
 - Profiles (names, emails, phones) come from `src/data/fakeUsers.js`, because the real backend doesn't know the fake users.
 - The app team can point a debug build at the same emulator (see the data shape doc) and watch their records appear here.

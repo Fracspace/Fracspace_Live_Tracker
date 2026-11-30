@@ -5,8 +5,8 @@
  * starts the Auth + Database emulators first. Never touches the real project.
  *
  *  - Two staff accounts in the Auth emulator:
- *      admin@fraczip.test  with the admin claim  -> sees the dashboard
- *      staff@fraczip.test  without it            -> sees "Access denied"
+ *      admin@fracspace.test  with the admin claim  -> sees the dashboard
+ *      staff@fracspace.test  without it            -> sees "Access denied"
  *    Both use the test password below (emulator only).
  *  - 60 fake users in /status, then a few changes every 1.5 s.
  *
@@ -15,17 +15,17 @@
  */
 import { FAKE_USER_COUNT, fakeId, fakeStatuses, stepStatuses } from '../src/data/fakeUsers.js';
 
-const PROJECT = 'demo-fraczip';
+const PROJECT = 'demo-fracspace';
 const NS = `${PROJECT}-default-rtdb`;
 const HOST = process.env.EMULATOR_HOST || '127.0.0.1';
 const DB = `http://${HOST}:9000`;
 const AUTH = `http://${HOST}:9099`;
 
 // Emulator-only test accounts. Not used anywhere else.
-const TEST_PASSWORD = 'fraczip-emulator-1';
+const TEST_PASSWORD = 'fracspace-emulator-1';
 const STAFF = [
-  { email: 'admin@fraczip.test', admin: true },
-  { email: 'staff@fraczip.test', admin: false },
+  { email: 'admin@fracspace.test', admin: true },
+  { email: 'staff@fracspace.test', admin: false },
 ];
 
 const live = process.argv.includes('--live');

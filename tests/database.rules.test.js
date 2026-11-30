@@ -38,7 +38,7 @@ const seed = (path, value) =>
 before(async () => {
   const [host, port] = (process.env.FIREBASE_DATABASE_EMULATOR_HOST || '127.0.0.1:9000').split(':');
   env = await initializeTestEnvironment({
-    projectId: 'demo-fraczip',
+    projectId: 'demo-fracspace',
     database: { host, port: Number(port), rules: readFileSync('database.rules.json', 'utf8') },
   });
 });
